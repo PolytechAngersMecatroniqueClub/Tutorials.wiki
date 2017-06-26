@@ -1,40 +1,68 @@
-# My menu
-* [Programming ATMEGA components with the Raspberry][Programming ATMEGA components with the Raspberry]
-  - [Installing avrdude][Installing avrdude]
-  - [Using a makefile][Using a makefile]
-    * [My first makefile][My first makefile]
-    * [A generic makefile for the ATMEGA programming][A generic makefile for the ATMEGA programming]
-  - [Organizing the files][Organizing the files]
-  - [The Makefile file][The Makefile file]
-  - [Using the makefile][Using the makefile]
-  - [Using doxygen to generate documentation][Using doxygen to generate documentation]
-* [Setting up the CAN Bus module][Setting up the CAN Bus module]
-  - [Modify the /etc/interfaces file][Modify the /etc/interfaces file]
-  - [Modify the /boot/config.txt file][Modify the /boot/config.txt file]
-  - [Check the CAN interface][Check the CAN interface]
-  - [Reboot can0 interface][Reboot can0 interface]
-  - [Install CAN tools][Install CAN tools]
-  - [Use can utils][Use can utils]
-    * [Candump][Candump]
-    * [Cansend][Cansend]
-* [User manual][usermanual]
+# Raspberry PI tutorial
+* [[Programming ATMEGA components with the Raspberry]]
+  - Installing avrdude
+  - Using a makefile
+    - My first makefile
+    - A generic makefile for the ATMEGA programming
+  - Organizing the files
+  - The Makefile file
+  - Using the makefile
+  - Using doxygen to generate documentation
+* [[Setting up the CAN Bus module]]
+  - Modify the /etc/interfaces file
+  - Modify the /boot/config.txt file
+  - Check the CAN interface
+  - Reboot can0 interface
+  - Install CAN tools
+  - Use can utils
+    - Candump
+    - Cansend
+* [[Setting up the Raspberry Pi 3 Lubuntu Operating System]]
+  - Lubuntu
+  - First start
+  - Using AZERTY keyboard
+    - Open Panel Preferences
+    - Add the keyboard handler
+  - Connect to eduroam WiFI Network
+  - Open a terminal
+    - Adding a terminal to the launch bar
+  - Activate the SSH service
+    - Issues while trying to connect from an other computer
+    - Finding the Raspberry IP address
+  - Connecting the Raspberry to an old screen
+  - Using gedit text editor
+    - Install gedit
+    - Some useful custom parameters
+      - Insert spaces instead of tabulation
+      - Highlight the current line
+      - Display white spaces
+* Using giHub with the Raspberry
+  - Installing Git
+  - Initializing the git folder
+  - Getting a repository from gitHub
+  - Some useful commands
+* [[Using Qt5 with the Raspberry]]
+  - Installing Qt5
+  - My first Qt program on the Raspberry
+    - Create the project file (*.pro) 
+    - Create the Makefile file
+    - Compiling the code
+    - Executing the program
+    - Do you need all those steps every time?
+  - PiCam and Qt
+    - Installing the PiCam library
+    - Enable the camera
+    - Test the camera
+    - Quick program to test the PiCam
+* [[Using ROS with the Raspberry]]
+  - Installing ROS
+  - Initialize rosdep
+  - Setting up the catkin workspace
+  - RPLiDAR in ROS
+    - Allowing ROS to access the LiDAR
+    - Installing and using the RPLiDAR node
+    - Using Rviz in a remote computer
 
-[Cansend]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#cansend
-[Candump]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#candump
-[Use can utils]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#use-can-utils
-[Install CAN tools]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#install-can-tools
-[Reboot can0 interface]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#reboot-can0-interface
-[Check the CAN interface]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#check-the-can-interface
-[Modify the /boot/config.txt file]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#modify-the-bootconfigtxt-file
-[Modify the /etc/interfaces file]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#modify-the-etcinterfaces-file
-[Setting up the CAN Bus module]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module
+# CAN BUS tutorial
 
-[Programming ATMEGA components with the Raspberry]: https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry
-[Installing avrdude]: https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#installing-avrdude
-[Using a makefile]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#using-a-makefile
-[My first makefile]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#my-first-makefile
-[A generic makefile for the ATMEGA programming]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#a-generic-makefile-for-the-atmega-programming
-[Organizing the files]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#organizing-the-files
-[The Makefile file]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#the-makefile-file
-[Using the makefile]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#using-the-makefile
-[Using doxygen to generate documentation]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#using-doxygen-to-generate-documentation
+TODO
