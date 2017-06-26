@@ -172,8 +172,9 @@ To use doxygen with the previous Makefile, you need
 * to have a logo.png image
 
 Note that this will generate all the html document inside a html/ file. To ease the use of the documentation, you can create a documentation.html file with only the following content:
-
-> <meta http-equiv="REFRESH" content="0;URL=html/index.html">
+```html
+<meta http-equiv="REFRESH" content="0;URL=html/index.html">
+```
 
 To access the document you thus just have to open the documentation.html file with your favorite web explorer.
 
