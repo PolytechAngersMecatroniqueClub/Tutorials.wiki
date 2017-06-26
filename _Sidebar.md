@@ -17,6 +17,30 @@
   - Use can utils
     - Candump
     - Cansend
+* [[Setting up the Raspberry Pi 3 Lubuntu Operating System]]
+  - Lubuntu
+  - First start
+  - Using AZERTY keyboard
+    - Open Panel Preferences
+    - Add the keyboard handler
+  - Connect to eduroam WiFI Network
+  - Open a terminal
+    - Adding a terminal to the launch bar
+  - Activate the SSH service
+    - Issues while trying to connect from an other computer
+    - Finding the Raspberry IP address
+  - Connecting the Raspberry to an old screen
+  - Using gedit text editor
+    - Install gedit
+    - Some useful custom parameters
+      - Insert spaces instead of tabulation
+      - Highlight the current line
+      - Display white spaces
+* Using giHub with the Raspberry
+  - Installing Git
+  - Initializing the git folder
+  - Getting a repository from gitHub
+  - Some useful commands
 
 # CAN BUS tutorial
 
