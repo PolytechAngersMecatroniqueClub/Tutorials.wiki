@@ -105,7 +105,7 @@ $ ifconfig
 
 This command displays the network configuration of your raspberry.
 
-## Connecting the raspberry to an old screen
+# Connecting the raspberry to an old screen
 
 It can happened that the Raspberry screen will not show up while connecting the Raspberry to an old screen (with VGA-HDMI converter for instance). To avoid that and have your Raspberry desktop displayed over most of the screens, you can change the hdmi settings by editing the /boot/config.txt file. To do that, open the file in editing mode with nano:
 ```cmd
