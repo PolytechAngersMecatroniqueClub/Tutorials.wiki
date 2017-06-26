@@ -87,7 +87,9 @@ To test if you are on the same network as the raspberry, try to ping the raspber
 with 192.168.0.2 the IP of the raspberry (change with your raspberry IP of course…). This should display several messages like
 
 > 64 bytes from 192.168.0.1: icmp_seq=1 ttl=64 time=0.487 ms
+
 > 64 bytes from 192.168.0.1: icmp_seq=1 ttl=64 time=0.250 ms
+
 > ... 
 
 otherwise, you need to connect the computer and the raspberry over the same network...
@@ -109,12 +111,19 @@ It can happened that the Raspberry screen will not show up while connecting the 
 and at the end of the file, add the following:
 
 > disable_overscan=0
+
 > hdmi_force_hotplug=1
+
 > hdmi_group=2
+
 > hdmi_drive=2
+
 > overscan_left=20
+
 > overscan_right=20
+
 > overscan_top=20
+
 > overscan_bottom=20
 
 use Ctrl+X > Y > Enter, to exit and save the modifications.
