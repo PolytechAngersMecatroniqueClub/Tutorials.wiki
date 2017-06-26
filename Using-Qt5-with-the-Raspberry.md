@@ -1,6 +1,6 @@
 It possible to install and use Qt with the Raspberry. Which ease using TCP/IP socket in C++ programs for instance. Note that in the later I only use Qt and gedit, I do not install Qt creator as development environment.
 
-# Installing Qt5
+# Installing Qt5
 
 Actually we will install two softwares: qt5 and qmake. As we are not using qtcreator to develop, we will use directly a makefile to compile the code. But the makefile for a Qt project is quite complicated to write and maintain. That is where qmake is useful: based on your files, it will generate a *.pro file (the project file of you Qt program) and a makefile.  To install those tools:
 ```cmd
