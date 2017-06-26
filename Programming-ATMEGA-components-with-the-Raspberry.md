@@ -159,14 +159,22 @@ The board must be powered while being programmed (with the CAN connector for ins
 # Using doxygen to generate documentation
 
 Doxygen is a software that can generate an html documentation based on the comments in your source codes. To install doxygen, use the commands
+```cmd
 $ sudo apt-get update
 $ sudo apt-get install doxygen
+```
 and also install graphviz to generate graph for your documentation
+```cmd
 $ sudo apt-get install graphviz
+```
 To use doxygen with the previous Makefile, you need
-to have the doxygen_configuration.txt file detailed in the appendix. In this file, you can change the PROJECT_NAME entry to match your project name
-to have a logo.png image
+* to have the doxygen_configuration.txt file detailed in the appendix. In this file, you can change the PROJECT_NAME entry to match your project name
+* to have a logo.png image
+
 Note that this will generate all the html document inside a html/ file. To ease the use of the documentation, you can create a documentation.html file with only the following content:
-<meta http-equiv="REFRESH" content="0;URL=html/index.html">
+
+> <meta http-equiv="REFRESH" content="0;URL=html/index.html">
+
 To access the document you thus just have to open the documentation.html file with your favorite web explorer.
+
 Be careful to follow the file organization presented above.
