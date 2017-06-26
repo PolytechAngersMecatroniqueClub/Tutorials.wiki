@@ -33,7 +33,7 @@ Note that this is to clone the US_Board repository, change the url with the repo
 
 Now you should have a US_Board folder into your myGitHub directory.
 
-# Somme useful commands
+# Some useful commands
 
 Note that the following commands have to be executed in the repository folder (in US_Board folder for instance)
 To add all the files to the repository
