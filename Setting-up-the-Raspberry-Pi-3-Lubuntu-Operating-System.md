@@ -124,3 +124,51 @@ overscan_top=20
 overscan_bottom=20
 ```
 use Ctrl+X > Y > Enter, to exit and save the modifications.
+
+# Using gedit text editor
+
+## Install gedit
+
+When programming using a text editor, I find gedit more friendly than leafdap (the default text editor). To install gedit, enter the command
+```cmd
+$ sudo apt-get update
+$ sudo apt-get install gedit
+```
+Gedit will use syntactical coloration base on the opened file extension.
+
+## Some useful custom parameters
+
+### Display the line numbers
+
+To activate the line numbers in gedit go to
+```
+Edit > Preferences > Display line numbers
+```
+
+### Insert spaces instead of tabulation
+
+I often rather like to add spaces instead of tabulation when programming. To do that with gedit, go to
+```
+Edit > Preferences > Editor > Tab width : 4
+Edit > Preferences > Editor > Insert spaces instead of tabs
+```
+
+### Highlight the current line
+
+To highlight the current line (the line with the cursor), go to
+```
+Edit > Preferences > Highlight current line
+```
+
+### Display white spaces
+
+When programming I also like to display the white spaces (see tabulations, spaces…). To do that with gedit, you need to install gedit plugins by doing
+```cmd
+$ sudo apt-get update
+$ sudo apt-get install gedit-plugins
+```
+Once the plugins are installed, in gedit, do:
+```
+Edit > Preferences > Plugins > Draw Spaces
+```
+Then you should see a gray point for spaces and arrows for tabulations.
