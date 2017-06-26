@@ -2,8 +2,8 @@
 * [Programming ATMEGA components with the Raspberry][Programming ATMEGA components with the Raspberry]
   - [Installing avrdude][Installing avrdude]
   - [Using a makefile][Using a makefile]
-    * [My first makefile][My first makefile]
-    * [A generic makefile for the ATMEGA programming][A generic makefile for the ATMEGA programming]
+    - [My first makefile][My first makefile]
+    - [A generic makefile for the ATMEGA programming][A generic makefile for the ATMEGA programming]
   - [Organizing the files][Organizing the files]
   - [The Makefile file][The Makefile file]
   - [Using the makefile][Using the makefile]
@@ -15,8 +15,8 @@
   - [Reboot can0 interface][Reboot can0 interface]
   - [Install CAN tools][Install CAN tools]
   - [Use can utils][Use can utils]
-    * [Candump][Candump]
-    * [Cansend][Cansend]
+    - [Candump][Candump]
+    - [Cansend][Cansend]
 * [User manual][usermanual]
 
 [Cansend]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#cansend
