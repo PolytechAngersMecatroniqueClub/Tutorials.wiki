@@ -20,6 +20,7 @@ When running the OS for the first time, a system configuration wizard will show 
    - password > tobi
    - log in automatically
 Then the system should start its installation.
+
 Once its done, you should see the Lubuntu desktop : the OS is installed for your raspberry.
 
 ## Using AZERTY keyboard
@@ -36,16 +37,23 @@ In the “Panel Preferences” menu, choose the “Panel Applets” tab and sele
 
 ### Connect to eduroam WiFi network
 To see all the available wifi network, you can do a left click on the “Indicator applet” (wifi icon on the bottom right). If the eduroam network does not appears in the list, make shure that there is an eduroam network nearby and restart the raspberry.
+
 Once trying to connect to the eduroam network, the “WiFi Network Authentication Required” window should appear. On the “Authentication” item chose “LEAP”. The window should redraw and now you should have to text fields : Username and Password. Just enter your university data (as when connecting to your ent) and this should do the trick, now the raspberry should be connected to eduroam.
 
 ## Open a terminal
 In the later, we will use the terminal to execute most of our commands. To open a LXTerminal window:
 Lubuntu button > System Tools > LXTerminal
 You should have a window with the following:
+
 ibot@ibot-rasp:~$ $
+
 In the later, to ease the writing, this line will be notified as
-$
-Open a terminal in a directory
+
+> $
+
+### Open a terminal in a directory
+
 When a directory is opened with the File Manager PCManFM (with the graphical user interface), pressing the F4 button will open a Terminal in this directory.
-Adding a terminal to the launch bar
+
+### Adding a terminal to the launch bar
 It can be handful to have a terminal shortcut at the left bottom of the screen (with the File Manager, Web Browser shortcuts). To do that, start the Panel Preferences window (right click and add/remove panels items) and select the “Application Launch Bar” in the “Panel Applets/Currently loaded plugins” list. Then click over the “Preferences” button. A new “Application Launch Bar” window should appear. In the “Installed Applications” select “System Tools/LXTerminal” and click on the “+Add” button. Now the green square icon of the Terminal should appear on the bottom left of your screen.
