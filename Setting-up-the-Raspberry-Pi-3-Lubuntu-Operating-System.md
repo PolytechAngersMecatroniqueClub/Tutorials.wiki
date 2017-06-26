@@ -45,9 +45,9 @@ In the later, we will use the terminal to execute most of our commands. To open 
 Lubuntu button > System Tools > LXTerminal
 You should have a window with the following:
 
-'''bash
+```bash
 ibot@ibot-rasp:~$
-'''
+```
 
 In the later, to ease the writing, this line will be notified as
 
