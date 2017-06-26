@@ -50,7 +50,7 @@ ibot@ibot-rasp:~$
 ```
 
 In the later, to ease the writing, this line will be notified as
-```bash
+```cmd
 $
 ```
 
@@ -64,17 +64,15 @@ It can be handful to have a terminal shortcut at the left bottom of the screen (
 # Activate the SSH service
 
 To be able to remotely be connected to the Raspberry it is needed to enable the ssh service, which is not done by default. To activate the ssh service when the raspberry start, use this command
-
-```bash
+```cmd
 $ sudo update-rc.d ssh enable && invoke-rc.d ssh start
 ```
 and reboot the raspberry
-```bash
+```cmd
 $ sudo reboot
 ```
-
 To test is the ssh service is started, try to connect to the raspberry from the raspberry (useful just for the test, useless otherwise…) with the command:
-```bash
+```cmd
 $ ssh ibot@localhost
 ```
 you should have a message asking if you are sure, say yes, and then enter the password (still tobi), and congratulation, you are connected to the raspberry pi…
@@ -86,49 +84,43 @@ The good news is that you can do the same thing with an other computer, by chang
 If you are sure that the ssh service is enabled on the raspberry (previous commands) but you can not remotely connect to it, it may be because the computer and the raspberry are not on the same network.
 
 To test if you are on the same network as the raspberry, try to ping the raspberry with the command 
-
-> $ ping 192.168.0.2
-
+```cmd
+$ ping 192.168.0.2
+```
 with 192.168.0.2 the IP of the raspberry (change with your raspberry IP of course…). This should display several messages like
-
-> 64 bytes from 192.168.0.1: icmp_seq=1 ttl=64 time=0.487 ms
-
-> 64 bytes from 192.168.0.1: icmp_seq=1 ttl=64 time=0.250 ms
-
-> ... 
+```cmd
+64 bytes from 192.168.0.1: icmp_seq=1 ttl=64 time=0.487 ms
+64 bytes from 192.168.0.1: icmp_seq=1 ttl=64 time=0.250 ms
+... 
+```
 
 otherwise, you need to connect the computer and the raspberry over the same network...
 
 ## Finding the Raspberry IP address
 
 To know the raspberry IP address, use the command
-
-> $ ifconfig
+```cmd
+$ ifconfig
+```
 
 This command displays the network configuration of your raspberry.
 
 ## Connecting the raspberry to an old screen
 
 It can happened that the Raspberry screen will not show up while connecting the Raspberry to an old screen (with VGA-HDMI converter for instance). To avoid that and have your Raspberry desktop displayed over most of the screens, you can change the hdmi settings by editing the /boot/config.txt file. To do that, open the file in editing mode with nano:
-
-> $ sudo nano /boot/config.txt
+```cmd
+$ sudo nano /boot/config.txt
+```
 
 and at the end of the file, add the following:
-
-> disable_overscan=0
-
-> hdmi_force_hotplug=1
-
-> hdmi_group=2
-
-> hdmi_drive=2
-
-> overscan_left=20
-
-> overscan_right=20
-
-> overscan_top=20
-
-> overscan_bottom=20
-
+```bash
+disable_overscan=0
+hdmi_force_hotplug=1
+hdmi_group=2
+hdmi_drive=2
+overscan_left=20
+overscan_right=20
+overscan_top=20
+overscan_bottom=20
+```
 use Ctrl+X > Y > Enter, to exit and save the modifications.
