@@ -50,8 +50,9 @@ ibot@ibot-rasp:~$
 ```
 
 In the later, to ease the writing, this line will be notified as
-
-> $
+```bash
+$
+```
 
 ## Open a terminal in a directory
 
@@ -64,16 +65,18 @@ It can be handful to have a terminal shortcut at the left bottom of the screen (
 
 To be able to remotely be connected to the Raspberry it is needed to enable the ssh service, which is not done by default. To activate the ssh service when the raspberry start, use this command
 
-> $ sudo update-rc.d ssh enable && invoke-rc.d ssh start
-
+```bash
+$ sudo update-rc.d ssh enable && invoke-rc.d ssh start
+```
 and reboot the raspberry
-
-> $ sudo reboot
+```bash
+$ sudo reboot
+```
 
 To test is the ssh service is started, try to connect to the raspberry from the raspberry (useful just for the test, useless otherwise…) with the command:
-
-> $ ssh ibot@localhost
-
+```bash
+$ ssh ibot@localhost
+```
 you should have a message asking if you are sure, say yes, and then enter the password (still tobi), and congratulation, you are connected to the raspberry pi…
 
 The good news is that you can do the same thing with an other computer, by changing “localhost” by the raspberry IP address in the command.
