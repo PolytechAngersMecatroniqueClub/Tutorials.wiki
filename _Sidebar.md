@@ -8,8 +8,26 @@
   - [The Makefile file][The Makefile file]
   - [Using the makefile][Using the makefile]
   - [Using doxygen to generate documentation][Using doxygen to generate documentation]
-* [Technical documentation][techdocs]
+* [Setting up the CAN Bus module][Setting up the CAN Bus module]
+  - [Modify the /etc/interfaces file][Modify the /etc/interfaces file]
+  - [Modify the /boot/config.txt file][Modify the /boot/config.txt file]
+  - [Check the CAN interface][Check the CAN interface]
+  - [Reboot can0 interface][Reboot can0 interface]
+  - [Install CAN tools][Install CAN tools]
+  - [Use can utils][Use can utils]
+    * [Candump][Candump]
+    * [Cansend][Cansend]
 * [User manual][usermanual]
+
+[Cansend]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#cansend
+[Candump]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#candump
+[Use can utils]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#use-can-utils
+[Install CAN tools]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#install-can-tools
+[Reboot can0 interface]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#reboot-can0-interface
+[Check the CAN interface]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#check-the-can-interface
+[Modify the /boot/config.txt file]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#modify-the-bootconfigtxt-file
+[Modify the /etc/interfaces file]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module#modify-the-etcinterfaces-file
+[Setting up the CAN Bus module]:https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Setting-up-the-CAN-Bus-module
 
 [Programming ATMEGA components with the Raspberry]: https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry
 [Installing avrdude]: https://github.com/IstiaMecatroniqueClub/Tutorials/wiki/Programming-ATMEGA-components-with-the-Raspberry#installing-avrdude
