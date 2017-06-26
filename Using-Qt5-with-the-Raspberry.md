@@ -154,7 +154,7 @@ Create a new folder named testPiCam. Inside this folder create a new file named 
 int main ( void) {
 	raspicam::RaspiCam Camera; //Camera object
 	//Open camera 
-	qDebug()<<"OpeningPiCam and Qt
+	qDebug()<<"OpeningPiCam and Qt";
 
 	if ( !Camera.open()) {
 		qDebug()<<"Error opening camera";
