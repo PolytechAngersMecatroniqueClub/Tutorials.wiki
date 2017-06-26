@@ -42,7 +42,7 @@ By doing make, we said that we wanted to “execute” the “all” instruction
 
 The makefile we want to use here will be more complicated than the previous as the instructions to automate are more complicated.
 
-# # Organizing the files
+# Organizing the files
 
 For the following makefile to do the job the program files must be organized as follow:
 * PROJECT_FOLDER/				(folder)
