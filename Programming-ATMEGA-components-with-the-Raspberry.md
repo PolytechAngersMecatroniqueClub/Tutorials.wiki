@@ -65,7 +65,7 @@ The documentation folder is needed for the documentation generation using oxygen
 
 The Makefile source code to compile the code can be find in some repositories of the Istia Mecatronique Club organization gitHub https://github.com/IstiaMecatroniqueClub . Note that this is for programming an ATMEGA32M1 micro controller using a AVR-ISP-MK2 programmer. If you do not have the same configuration you may have to change few things. Note also that for a Makefile, tabulations must be tabulations and not spaces!
 
-```cmd
+```makefile
 # Parameters for compiling
 
 TARGET = output
