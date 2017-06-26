@@ -50,7 +50,7 @@ $ qmake testQt.pro
 ```
 This should create a Makefile file with a lot of stuff inside that I will not re-write here. Now you can see why qmake is nice…
 
-## Compiling the code
+## Compiling the code
 
 Now that we have the Makefile file, we can compile the source code, finally, by doing
 ```cmd
