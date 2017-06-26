@@ -34,7 +34,7 @@ To open panel preferences just do a right click on the bottom Lubuntu bar and se
 
 In the “Panel Preferences” menu, choose the “Panel Applets” tab and select the “+Add” button. Then select the “Keyboard Layout Handler” in the “Add plugin to panel“ window. Once done, you should see an American flag on the right bottom of your screen. It means that you keyboard as an us configuration (qwerty). To change it, do a right click on the flag, and select the “Keyboard Layout Handler Settings” item in the contextual menu. In the “keyboard layout handler” window, unselect the “keep system layouts” item. This should enable the left part of the window. Once enabled, click over the “+Add” button and select French as a new possible keyboard layouts. Now you will be able to change the keyboard configuration. If you do not want the qwerty version (and so the keyboard will be azerty even when rebooting the pi) you can remove the us layout by selecting it and clicking on the “-remove” button. You can now close the window and enjoy the azerty keyboard.
 
-## Connect to eduroam WiFi network
+# Connect to eduroam WiFi network
 
 To see all the available wifi network, you can do a left click on the “Indicator applet” (wifi icon on the bottom right). If the eduroam network does not appears in the list, make shure that there is an eduroam network nearby and restart the raspberry.
 
