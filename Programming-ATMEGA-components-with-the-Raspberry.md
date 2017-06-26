@@ -42,7 +42,7 @@ By doing make, we said that we wanted to “execute” the “all” instruction
 
 The makefile we want to use here will be more complicated than the previous as the instructions to automate are more complicated.
 
-# Organizing the files
+# # Organizing the files
 
 For the following makefile to do the job the program files must be organized as follow:
 * PROJECT_FOLDER/				(folder)
@@ -58,26 +58,44 @@ For the following makefile to do the job the program files must be organized as 
   - documentation.html		(file)
 
 Basically, all the source code should be in a “code” named folder, and the Makefile file should also be in that folder. The main file of the project must be named main.cpp or main.c and the rest of the source code should be in a “include” folder next to it.
+
 The documentation folder is needed for the documentation generation using oxygen software, detailed later.
-The Makefile file
+
+# The Makefile file
+
 The Makefile source code to compile the code can be find in some repositories of the Istia Mecatronique Club organization gitHub https://github.com/IstiaMecatroniqueClub . Note that this is for programming an ATMEGA32M1 micro controller using a AVR-ISP-MK2 programmer. If you do not have the same configuration you may have to change few things. Note also that for a Makefile, tabulations must be tabulations and not spaces!
-Using the makefile
+
+# Using the makefile
+
 For the following, you should have downloaded a valid makefile in the gitHub repository. By using the command :
+```cmd
 $ make
+```
 you do three things: you compile the program and generate an output.hex file for the micro controller, you load the output.hex file into the micro controller, and you remove all the files generated during the compilation, including the output.hex file.
+
 If do not want to load the file but just generate it, you can do:
+```cmd
 $ make hex
+```
 If the ATMEGA32M1 was never programmed before, you may need to flash it. This can be done with the command 
+```cmd
 $ make flash
+```
 Finally, if doxygen is installed you can use it to generate a documentation of your program with the commands
+```cmd
 $ make documentation
+```
 All those commands do the job if the Makefile file is the one detailed above and if the files are well organized as presented before!
+
 Not working with IstiaBot boards
+
 If the programming method does not work well with the IstiaBot boards. First check if the compilation is OK with “make hex”. If not, your program needs to be checked. If the output.hex file is well generated but can not be loaded:
-Try to flash the fuse with “make flash” and do the loading step again
-Check the wiring of the programmer. Be careful where is the ground located on the board!
+* Try to flash the fuse with “make flash” and do the loading step again
+* Check the wiring of the programmer. Be careful where is the ground located on the board!
 The board must be powered while being programmed (with the CAN connector for instance)
-Using doxygen to generate documentation
+
+# Using doxygen to generate documentation
+
 Doxygen is a software that can generate an html documentation based on the comments in your source codes. To install doxygen, use the commands
 $ sudo apt-get update
 $ sudo apt-get install doxygen
