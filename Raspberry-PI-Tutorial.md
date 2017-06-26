@@ -19,6 +19,7 @@ When running the OS for the first time, a system configuration wizard will show 
    - username > ibot
    - password > tobi
    - log in automatically
+
 Then the system should start its installation.
 
 Once its done, you should see the Lubuntu desktop : the OS is installed for your raspberry.
