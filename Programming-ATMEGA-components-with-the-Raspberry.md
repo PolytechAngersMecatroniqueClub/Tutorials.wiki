@@ -9,39 +9,54 @@ This should install avrdude and the tools that will be used to compile and load 
 
 # Using a makefile
 
-It is possible to do the compilation, loading steps by hand each time you want to update a programm on the micro controller, writing commands like
+It is possible to do the compilation, loading steps by hand each time you want to update a program on the micro controller, writing commands like
+```cmd
 $ avrdude -c avrispmkii -p m32m1 -P usb -U flash::w:output
 $ avr-g++ -c -W -Wall -Werror -mmcu=atmega32m1 -Os -I src/ -DF_CPU=16000000UL -std=c++1 src/pin.cpp -o src/pin.o
 ...
-… But it is quite painfull, and it is easier (and possible) to automate most of it. To do that, we will do a makefile. A makefile is a file named makefile that contains instruction for the Terminal and can be executed with the command make.
-My first makefile
+```
+… But it is quite painful, and it is easier (and possible) to automate most of it. To do that, we will do a makefile. A makefile is a file named makefile that contains instruction for the Terminal and can be executed with the command make.
+
+## My first makefile
+
 Lets make a really simple makefile just to illustrate. Create a new folder named test1 on the Desktop, and inside this folder create a new file named makefile. Edit this file using gedit and write the following:
+```makefile
 all:clean
 	ifconfig > ifconfig.txt
 clean:
 	rm -f ifconfig.txt
+```
 Warning: before ifconfig and rm you need to have tabulations, not spaces!!!
+
 Lets try this makefile by opening a Terminal in the test1 folder (F4) and doing the command make :
+```cmd
 $ make
 rm -f ifconfig.txt
 ifconfig > ifconfig.txt
+```
 If everything went well you should now have a ifconfig.txt file next to the makefile file with the network configuration written inside. What happened?? 
+
 By doing make, we said that we wanted to “execute” the “all” instructions. But before doing the “all” instruction, we need to do the “clean” instruction (rm… ). This command line remove the ifconfig.txt file if it exists. Once the “clean” instruction is done, we can do the “all” instruction (ifconfig > ifconfig.txt) that write the result of the ifconfig command into a text file named ifconfig.txt. It creates the file if it does not exist.
-A generic makefile for the ATMEGA programming
+
+## A generic makefile for the ATMEGA programming
+
 The makefile we want to use here will be more complicated than the previous as the instructions to automate are more complicated.
-Organizing the files
+
+# Organizing the files
+
 For the following makefile to do the job the program files must be organized as follow:
-PROJECT_FOLDER/				(folder)
-code/ 					      (folder)
-main.cpp 		             	(file)
-include/				(folder)
-***.h	            			      (file)
-***.cpp	             	      (file)
-Makefile				(file)
-documentation/			      (folder)
-doxygen_configuration.txt	(file)
-logo.png				(file)
-documentation.html		(file)
+* PROJECT_FOLDER/				(folder)
+* code/ 					      (folder)
+  - main.cpp 		             	(file)
+  - include/				(folder)
+  - ***.h	            			      (file)
+  - ***.cpp	             	      (file)
+  - Makefile				(file)
+* documentation/			      (folder)
+  - doxygen_configuration.txt	(file)
+  - logo.png				(file)
+  - documentation.html		(file)
+
 Basically, all the source code should be in a “code” named folder, and the Makefile file should also be in that folder. The main file of the project must be named main.cpp or main.c and the rest of the source code should be in a “include” folder next to it.
 The documentation folder is needed for the documentation generation using oxygen software, detailed later.
 The Makefile file
