@@ -111,7 +111,6 @@ It can happened that the Raspberry screen will not show up while connecting the 
 ```cmd
 $ sudo nano /boot/config.txt
 ```
-
 and at the end of the file, add the following:
 ```bash
 disable_overscan=0
@@ -124,6 +123,8 @@ overscan_top=20
 overscan_bottom=20
 ```
 use Ctrl+X > Y > Enter, to exit and save the modifications.
+
+Note that if you want to modify this file on an other computer (using the sd card), you can find it on the root of the boot partition (and not in the boot folder).
 
 # Using gedit text editor
 
