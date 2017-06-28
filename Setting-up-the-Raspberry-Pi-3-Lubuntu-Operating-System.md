@@ -173,3 +173,68 @@ Once the plugins are installed, in gedit, do:
 Edit > Preferences > Plugins > Draw Spaces
 ```
 Then you should see a gray point for spaces and arrows for tabulations.
+
+# Using the Raspberry Pi3 as a WiFi Access Point
+
+The following steps are from 
+
+https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/
+
+This can be useful if you want to connect to your raspberry without any WiFi router.
+
+## Packages
+
+First you need to install hostpad (package that allows you to use the built in WiFi as an access point), and dnsmasq (a combined DHCP and DNS server that's very easy to configure). To install those packages:
+```cmd
+$ sudo apt-get update
+$ sudo apt-get install dnsmasq hostapd
+```
+You may need to reboot
+```
+$ sudo reboot
+```
+Modification de /etc/network/interface:
+```
+allow_hotplug wlan0
+iface wlan0 inet static
+	address 192.168.0.1
+	netmask 255.255.0.0
+	network 192.168.0.0
+	broadcast 192.168.255.255
+```
+TODO!
+
+Mon /etc/hostapd/hostapd.conf:
+```
+interface=wlan0
+driver=nl80211
+ssid=IBOT_BOHORT
+hw_mode=g
+channel=6
+macaddr_acl=0
+auth_algs=1
+wpa=2
+wpa_key_mgmt=WPA-PSK
+wpa_passphrase=WIFI_TOBI
+rsn_pairwise=CCMP
+wpa_pairwise=CCMP
+```
+faire un reboot avant!
+
+command pour lancer hostapd
+```cmd
+$ sudo /usr/sbin/hostapd /etc/hostapd/hostapd.conf
+```
+
+## Lancer dès le démarrage
+
+We aren't quite done yet, because we also need to tell hostapd where to look for the config file when it starts up on boot. Open up the default configuration file with sudo nano /etc/default/hostapd and find the line #DAEMON_CONF="" and replace it with DAEMON_CONF="/etc/hostapd/hostapd.conf"
+
+Likewise, run 
+```cmd
+sudo nano /etc/init.d/hostapd
+```
+and find the line DAEMON_CONF= and change it to
+```
+DAEMON_CONF=/etc/hostapd/hostapd.conf
+```
