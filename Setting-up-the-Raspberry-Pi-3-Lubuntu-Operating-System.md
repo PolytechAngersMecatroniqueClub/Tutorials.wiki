@@ -219,6 +219,27 @@ wpa_passphrase=WIFI_TOBI
 rsn_pairwise=CCMP
 wpa_pairwise=CCMP
 ```
+
+Configure dnsmasq
+
+The shipped dnsmasq config file contains a wealth of information on how to use it, but the majority of it is largely redundant for our purposes. I'd advise moving it (rather than deleting it), and creating a new one with
+```cmd
+$ sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig  
+$ sudo nano /etc/dnsmasq.conf  
+```
+
+Paste the following into the new file:
+
+```
+interface=wlan0      # Use interface wlan0  
+listen-address=172.24.1.1 # Explicitly specify the address to listen on  
+bind-interfaces      # Bind to the interface to make sure we aren't sending things elsewhere  
+server=8.8.8.8       # Forward DNS requests to Google DNS  
+domain-needed        # Don't forward short names  
+bogus-priv           # Never forward addresses in the non-routed address spaces.  
+dhcp-range=172.24.1.50,172.24.1.150,12h # Assign IP addresses between 172.24.1.50 and 172.24.1.150 with a 12 hour lease time  
+```
+
 faire un reboot avant!
 
 command pour lancer hostapd
