@@ -197,7 +197,7 @@ Modification de /etc/network/interface:
 ```
 allow_hotplug wlan0
 iface wlan0 inet static
-	address 192.168.0.1
+	address 192.168.49.1
 	netmask 255.255.0.0
 	network 192.168.0.0
 	broadcast 192.168.255.255
@@ -208,7 +208,7 @@ Mon /etc/hostapd/hostapd.conf:
 ```
 interface=wlan0
 driver=nl80211
-ssid=IBOT_BOHORT
+ssid=IBOT_BOHORT # CHANGE THE NAME HERE!
 hw_mode=g
 channel=6
 macaddr_acl=0
@@ -232,12 +232,7 @@ Paste the following into the new file:
 
 ```
 interface=wlan0      # Use interface wlan0  
-listen-address=172.24.1.1 # Explicitly specify the address to listen on  
-bind-interfaces      # Bind to the interface to make sure we aren't sending things elsewhere  
-server=8.8.8.8       # Forward DNS requests to Google DNS  
-domain-needed        # Don't forward short names  
-bogus-priv           # Never forward addresses in the non-routed address spaces.  
-dhcp-range=172.24.1.50,172.24.1.150,12h # Assign IP addresses between 172.24.1.50 and 172.24.1.150 with a 12 hour lease time  
+dhcp-range=192.168.1.1,192.168.1.10,12h # Assign IP addresses between 172.24.1.50 and 172.24.1.150 with a 12 hour lease time  
 ```
 
 faire un reboot avant!
