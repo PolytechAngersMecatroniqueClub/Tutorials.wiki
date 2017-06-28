@@ -182,7 +182,7 @@ https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostap
 
 This can be useful if you want to connect to your raspberry without any WiFi router.
 
-## Packages
+## Packages installation
 
 First you need to install hostpad (package that allows you to use the built in WiFi as an access point), and dnsmasq (a combined DHCP and DNS server that's very easy to configure). To install those packages:
 ```cmd
@@ -193,64 +193,120 @@ You may need to reboot
 ```
 $ sudo reboot
 ```
-Modification de /etc/network/interface:
+## Configurations
+
+### /etc/network/interfaces
+
 ```
-allow_hotplug wlan0
+# interfaces(5) file used by ifup(8) and ifdown(8)
+# Include files from /etc/network/interfaces.d:
+source-directory /etc/network/interfaces.d
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+# for the CAN configuration, not needed for only the wifi hotspot
+auto can0
+iface can0 inet manual
+	pre-up /sbin/ip link set can0 type can bitrate 500000
+	up /sbin/ifconfig can0 up
+	down /sbin/ifconfig can0 down
+
+# for the wifi hotspot
+allow-hotplug wlan0
 iface wlan0 inet static
 	address 192.168.49.1
 	netmask 255.255.0.0
 	network 192.168.0.0
 	broadcast 192.168.255.255
 ```
-TODO!
 
-Mon /etc/hostapd/hostapd.conf:
+### /etc/hostapd/hostapd.conf
+
+Note that this file may not exist, you may need to create it.
 ```
+# This is the name of the WiFi ibnterface to use
 interface=wlan0
+
+# use the nl80211 driver with the brcmfmac driver
 driver=nl80211
-ssid=IBOT_BOHORT # CHANGE THE NAME HERE!
+
+# This is the name of the network - CHANGE THE VALUE HERE!
+ssid=IBOT_BOHORT
+
+# use the 2.4GHz band
 hw_mode=g
+
+# Use channel 1
 channel=6
+
+# Enable 802.11n
+# ieee80211n=1
+
+# enable wmm
+# wmm_enabled=1
+
+# enable 40MHz channels with 20ns guard interval
+# ht_capab=[HT40][SHORT-GI-20][DSSS_CCK-40]
+
+# accept all MAC addresses
 macaddr_acl=0
+
+# Use wpa authentification
 auth_algs=1
+
+# require clients to know the network name FALSE
+# ignore_broadcast_ssid=0
+
+# use wpa2
 wpa=2
+
+# use a pre-shared key
 wpa_key_mgmt=WPA-PSK
+
+# the network passphrase
 wpa_passphrase=WIFI_TOBI
+
+# use AES, instead of TKIP
 rsn_pairwise=CCMP
 wpa_pairwise=CCMP
 ```
+### /etc/init.d/hostapd
 
-Configure dnsmasq
-
-The shipped dnsmasq config file contains a wealth of information on how to use it, but the majority of it is largely redundant for our purposes. I'd advise moving it (rather than deleting it), and creating a new one with
-```cmd
-$ sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig  
-$ sudo nano /etc/dnsmasq.conf  
+change the line
 ```
-
-Paste the following into the new file:
-
+DAEMON_CONF=
 ```
-interface=wlan0      # Use interface wlan0  
-dhcp-range=192.168.1.1,192.168.1.10,12h # Assign IP addresses between 172.24.1.50 and 172.24.1.150 with a 12 hour lease time  
-```
-
-faire un reboot avant!
-
-command pour lancer hostapd
-```cmd
-$ sudo /usr/sbin/hostapd /etc/hostapd/hostapd.conf
-```
-
-## Lancer dès le démarrage
-
-We aren't quite done yet, because we also need to tell hostapd where to look for the config file when it starts up on boot. Open up the default configuration file with sudo nano /etc/default/hostapd and find the line #DAEMON_CONF="" and replace it with DAEMON_CONF="/etc/hostapd/hostapd.conf"
-
-Likewise, run 
-```cmd
-sudo nano /etc/init.d/hostapd
-```
-and find the line DAEMON_CONF= and change it to
+to
 ```
 DAEMON_CONF=/etc/hostapd/hostapd.conf
+```
+
+### /etc/default/hostapd
+
+change the line
+```
+#DAEMON_CONF=""
+```
+to 
+```
+DAEMON_CONF="/etc/hostapd/hostapd.conf"
+```
+
+### /etc/dnsmasq.conf
+
+You may want to save the original file by doing
+```cmd
+$ sudo cp /etc/dnsmasq.conf /etc/dnsmasq.conf.back
+```
+Then remove the content of dnsmasq.conf to just have
+```
+interface=wlan0
+dhcp-range=192.168.0.2,192.168.0.10,255.255.0.0,12h
+```
+
+Then reboot the pi by doing
+```cmd
+$ sudo reboot
 ```
