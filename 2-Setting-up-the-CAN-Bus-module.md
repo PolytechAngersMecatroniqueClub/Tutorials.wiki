@@ -1,6 +1,8 @@
+# Setting up the CAN Bus module
+
 All modules of the IstiaBot communicate using a CAN network. Here are the steps to configure the CAN network of the Raspberry.
 
-# Modify the /etc/interfaces file
+## Modify the /etc/interfaces file
 
 First you need to configure the interfaces file. To do that, we will use the nano terminal text editor
 ```cmd
@@ -42,7 +44,7 @@ $ cat /etc/network/interfaces
 ```
 to check if the modification has been done (the file content should be displayed).
 
-# Modify the /boot/config.txt file
+## Modify the /boot/config.txt file
 
 To edit the config.txt file, use the command:
 ```cmd
@@ -58,7 +60,7 @@ dtoverlay=spi1-1cs
 Ctrl+X > Y > Enter, to exit and save the modification.
 ```
 
-# Check the CAN interface
+## Check the CAN interface
 
 By doing the previous modification, the Raspberry CAN interface should be OK. 
 
@@ -85,14 +87,14 @@ if you do not have the can0 interface, check
 - the config.txt file
 - your CAN bus network
 
-# Reboot can0 interface
+## Reboot can0 interface
 
 It can happen that the can interface fails. To reset the interface without rebooting the Pi, use the command
 ```cmd
 $ sudo ip link set can0 down && sudo ip link set can0 up 
 ```
 
-# Install CAN tools
+## Install CAN tools
 
 To test CAN communication you can install the can-utils software by doing:
 ```cmd
@@ -101,11 +103,11 @@ $ sudo apt-get install can-utils
 ```
 This should install the software, otherwise, check your internet connection.
 
-# Use can utils
+## Use can utils
 
 Can utils software provide at least two useful commands: cansend and candump. You can use them to check if the CAN network is OK. Note: be sure to have a CAN network, you have to connect at least 2 CAN components together to have a CAN network. If you only have the raspberry and its CAN shield, it will not work!
 
-## Candump
+### Candump
 
 First you can use candump command to see what is happening over the CAN bus. Start a new Terminal and use the commands
 ```cmd
@@ -113,7 +115,7 @@ $ candump can0
 ```
 This should display nothing more. Do not close this terminal for the next command!
 
-## Cansend
+### Cansend
 
 Open a new Terminal and use cansend to send a CAN message by doing
 ```cmd

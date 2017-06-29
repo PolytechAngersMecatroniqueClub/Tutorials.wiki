@@ -1,4 +1,7 @@
-# Installing avrdude 
+
+# Programming ATMEGA components with the Raspberry
+
+## Installing avrdude 
 
 We want to write a program on the Raspberry, compile it and load it in the ATMEGA micro controller. Doing that is called cross-compilation: we want to compile a program that will not be executed in the host (computer where we do the compilation) but on a target device. To be able to cross compile for ATMEGA micro controller, we need to install the avrdude tool. Do it with the command
 ```cmd
@@ -7,7 +10,7 @@ $ sudo apt-get install avrdude avr-libc
 ```
 This should install avrdude and the tools that will be used to compile and load the program.
 
-# Using a makefile
+## Using a makefile
 
 It is possible to do the compilation, loading steps by hand each time you want to update a program on the micro controller, writing commands like
 ```cmd
@@ -17,7 +20,7 @@ $ avr-g++ -c -W -Wall -Werror -mmcu=atmega32m1 -Os -I src/ -DF_CPU=16000000UL -s
 ```
 … But it is quite painful, and it is easier (and possible) to automate most of it. To do that, we will do a makefile. A makefile is a file named makefile that contains instruction for the Terminal and can be executed with the command make.
 
-## My first makefile
+### My first makefile
 
 Lets make a really simple makefile just to illustrate. Create a new folder named test1 on the Desktop, and inside this folder create a new file named makefile. Edit this file using gedit and write the following:
 ```makefile
@@ -38,30 +41,32 @@ If everything went well you should now have a ifconfig.txt file next to the make
 
 By doing make, we said that we wanted to “execute” the “all” instructions. But before doing the “all” instruction, we need to do the “clean” instruction (rm… ). This command line remove the ifconfig.txt file if it exists. Once the “clean” instruction is done, we can do the “all” instruction (ifconfig > ifconfig.txt) that write the result of the ifconfig command into a text file named ifconfig.txt. It creates the file if it does not exist.
 
-## A generic makefile for the ATMEGA programming
+### A generic makefile for the ATMEGA programming
 
 The makefile we want to use here will be more complicated than the previous as the instructions to automate are more complicated.
 
-# Organizing the files
+## Organizing the files
 
 For the following makefile to do the job the program files must be organized as follow:
-* PROJECT_FOLDER/				(folder)
-* code/ 					      (folder)
-  - main.cpp 		             	(file)
-  - include/				(folder)
-  - ***.h	            			      (file)
-  - ***.cpp	             	      (file)
-  - Makefile				(file)
-* documentation/			      (folder)
-  - doxygen_configuration.txt	(file)
-  - logo.png				(file)
-  - documentation.html		(file)
 
+```
+PROJECT_FOLDER/                 (folder)
+code/                           (folder)
+    main.cpp                    (file)
+    include/                    (folder)
+    *.h                         (file)
+    *.cpp                       (file)
+    Makefile                    (file)
+documentation/                  (folder)
+    doxygen_configuration.txt   (file)
+    logo.png                    (file)
+    documentation.html          (file)
+```
 Basically, all the source code should be in a “code” named folder, and the Makefile file should also be in that folder. The main file of the project must be named main.cpp or main.c and the rest of the source code should be in a “include” folder next to it.
 
 The documentation folder is needed for the documentation generation using oxygen software, detailed later.
 
-# The Makefile file
+## The Makefile file
 
 The Makefile source code to compile the code can be find in some repositories of the Istia Mecatronique Club organization gitHub https://github.com/IstiaMecatroniqueClub . Note that this is for programming an ATMEGA32M1 micro controller using a AVR-ISP-MK2 programmer. If you do not have the same configuration you may have to change few things. Note also that for a Makefile, tabulations must be tabulations and not spaces!
 
@@ -127,7 +132,7 @@ flash:
 ```
 
 
-# Using the makefile
+## Using the makefile
 
 For the following, you should have downloaded a valid makefile in the gitHub repository. By using the command :
 ```cmd
@@ -156,7 +161,7 @@ If the programming method does not work well with the IstiaBot boards. First che
 * Check the wiring of the programmer. Be careful where is the ground located on the board!
 The board must be powered while being programmed (with the CAN connector for instance)
 
-# Using doxygen to generate documentation
+## Using doxygen to generate documentation
 
 Doxygen is a software that can generate an html documentation based on the comments in your source codes. To install doxygen, use the commands
 ```cmd

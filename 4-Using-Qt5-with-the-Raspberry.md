@@ -1,6 +1,8 @@
+# Using Qt5 with the Raspberry
+
 It possible to install and use Qt with the Raspberry. Which ease using TCP/IP socket in C++ programs for instance. Note that in the later I only use Qt and gedit, I do not install Qt creator as development environment.
 
-# Installing Qt5
+## Installing Qt5
 
 Actually we will install two softwares: qt5 and qmake. As we are not using qtcreator to develop, we will use directly a makefile to compile the code. But the makefile for a Qt project is quite complicated to write and maintain. That is where qmake is useful: based on your files, it will generate a *.pro file (the project file of you Qt program) and a makefile.  To install those tools:
 ```cmd
@@ -9,7 +11,7 @@ $ sudo apt-get install qt5-default qt5-qmake
 ```
 This can take few minutes.
 
-# My first Qt program on the Raspberry
+## My first Qt program on the Raspberry
 
 Assuming that Qt and Qmake are correctly installed. Create new folder on you desktop named testQt.
 In this folder create a new file named main.cpp with the following content:
@@ -23,7 +25,7 @@ int main(void){
 ```
 This simple program should just display the message “Hello Qt from the Rasp” using the Qt qDebug() stream.
 
-## Create the project file (*.pro)
+### Create the project file (*.pro)
 
 Now that we have the program written, we want to generate a project file for our Qt project. We could write it by hand but as we have installed qmake, we are going to use it. Enter the following (the Terminal should be opened in the testQt folder!).
 ```cmd
@@ -42,7 +44,7 @@ INCLUDEPATH += .
 # Input
 SOURCES += main.cpp
 ```
-## Create the Makefile file
+### Create the Makefile file
 
 Now that we have the project file, we can use it to generate a Makefile file using qmake:
 ```cmd
@@ -50,7 +52,7 @@ $ qmake testQt.pro
 ```
 This should create a Makefile file with a lot of stuff inside that I will not re-write here. Now you can see why qmake is nice…
 
-## Compiling the code
+### Compiling the code
 
 Now that we have the Makefile file, we can compile the source code, finally, by doing
 ```cmd
@@ -58,7 +60,7 @@ $ make
 ```
 This will generate a testQt binary file.
 
-## Executing the program
+### Executing the program
 
 The binary file can be executed by doing
 ```cmd
@@ -67,17 +69,17 @@ Hello Qt from the Rasp
 ```
 The expected message should be displayed. Congratulation, you have made a Qt based programm using the raspberry pi.
 
-## Do you need all those steps every time?
+### Do you need all those steps every time?
 
 Ok this could be quite annoying to do that all the time, but the good news is: once you have created all the files for your project and that you are only modifying the content, you do not need to generate the project file and the Makefile file every time. Just once, and then modify your source code and compile with the make command. 
 
 But be careful, if you add new files to your project, you need to generate new project and Makefile file...
 
-# PiCam and Qt
+## PiCam and Qt
 
 To use the PiCam in a Qt program, two things need to be done: installing the PiCam library, and configuring the Qt project to handle the library.
 
-## Installing the Picam library
+### Installing the Picam library
 
 I use the raspicam library available at https://sourceforge.net/projects/raspicam/files
 
@@ -109,7 +111,7 @@ It appens that sometimes the camera libraries are not detected while executing a
 $ sudo ldconfig 
 ```
 
-## Enable the camera
+### Enable the camera
 
 Once the library is installed, before using the camera it is needed to enable the camera module. To do that, open the /boot/config.txt file, by doing for instance
 ```cmd
@@ -132,7 +134,7 @@ and find the camera settings to change the start_x=0 line as start_x=1
 start_x=1
 ```
 
-## Test the camera
+### Test the camera
 
 To quickly test the camera setting, you can do the command:
 ```cmd
@@ -140,7 +142,7 @@ $ raspistill -o test.jpg
 ```
 This will take a picture named test.jpg with the PiCam.
 
-## Quick program to test the PiCam
+### Quick program to test the PiCam
 
 Create a new folder named testPiCam. Inside this folder create a new file named main.cpp with the content:
 
@@ -175,7 +177,7 @@ int main ( void) {
     	outFile<<"P6\n"<<Camera.getWidth() <<" "<<Camera.getHeight() <<" 255\n";
     	outFile.write ( ( char* ) data, Camera.getImageTypeSize ( raspicam::RASPICAM_FORMAT_RGB ) );
     	qDebug()<<"Image saved at raspicam_image.ppm";
-   	//free resrources    
+   	//free resrources
     	delete data;
     	return 0;
 }

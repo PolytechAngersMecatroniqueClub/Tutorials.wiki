@@ -1,4 +1,6 @@
-# Installing ROS
+# Using ROS with the Raspberry
+
+## Installing ROS
 
 Before installing ROS, it is needed to explicit to apt-get where it can download the ROS programs. To do that, create and edit a new file named “ros-latest.list” in the “/etc/apt/sources.list.d/” directory (root privileges are needed):
 ```cmd
@@ -34,7 +36,7 @@ $ sudo apt-get install ros-kinetic-desktop
 ```
 This can take a while, go grab a coffee… Note: do not choose the ros-kinetic-desktop-full version for the raspberry! We do not need it and it takes more time to install!
 
-# Initialize rosdep
+## Initialize rosdep
 
 The first time you will run ROS (and only once), you should initialize the dependencies first. To do that, you can run the following commands:
 ```cmd
@@ -43,7 +45,7 @@ $ rosdep update
 ```
 Now the dependencies are initialized, you can continue to the next step.
 
-# Setting up the catkin workspace
+## Setting up the catkin workspace
 
 Usually the ROS projects are in a catkin_ws folder (ws stands for workspace). To create it, do
 ```cmd
@@ -68,9 +70,9 @@ $ cd ~/catkin_ws
 $ source devel/setup.bash
 ```
 
-# RPLiDAR in ROS
+## RPLiDAR in ROS
 
-## Allowing ROS to access the LiDAR
+### Allowing ROS to access the LiDAR
 
 Before installing or using the RPLiDAR ROS node, you should allow it to access the sensor when plugged into the raspberry. Most of the time the LiDAR is mapped to /dev/ttyUSB0. The idea it to allow ROS to access the /dev/ttyUSB0. To do that you can do
 ```cmd
@@ -89,7 +91,7 @@ And save and close the file with Ctrl+X  -   Y   -    Enter. Then reboot the ras
 $ sudo reboot
 ```
 
-## Installing and using the RPLiDAR node
+### Installing and using the RPLiDAR node
 
 To use the RPLiDAR ROS node you first need to download the source from github (https://github.com/robopeak/rplidar_ros). Extract the downloaded “rplidar_ros-master.zip” archive and put the extracted folder into your “catkin_ws/src” folder. Rename the “rplidar_ros-master” folder by removing the “-master” that is not useful. You should now have a “rplidar_ros” folder into the “~/catkin_ws/src” folder.
 
@@ -127,7 +129,7 @@ Now on the second terminal, start the rplidar_ros node (without closing the term
 ```
 If rviz opens but the LiDAR is not displayed, make sure that the LiDAR is plugged correctly to the raspberry and that you gave the rights to ROS to access the ttyUSB0 device.
 
-# Using Rviz in a remote computer
+## Using Rviz in a remote computer
 
 It can be useful to run rviz in a remote computer in order to have a visual representation of the robot’s LiDAR measurements, map…
 

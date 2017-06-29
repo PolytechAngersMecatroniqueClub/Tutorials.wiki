@@ -1,4 +1,6 @@
-# Installing Git
+# Using gitHub with the Raspberry
+
+## Installing Git
 
 Git can be easily installed with the command
 ```cmd
@@ -6,7 +8,7 @@ $ sudo apt-get update
 $ sudo apt-get install git
 ```
 
-# Initializing the git folder
+## Initializing the git folder
 
 Create a directory
 ```cmd
@@ -19,7 +21,7 @@ $ git init
 ```
 Voilà, the git repository is initialized.
 
-# Getting a repository from gitHub
+## Getting a repository from gitHub
 
 To recover a repository from gitHub, go to your myGitHub folder
 ```cmd
@@ -33,7 +35,7 @@ Note that this is to clone the US_Board repository, change the url with the repo
 
 Now you should have a US_Board folder into your myGitHub directory.
 
-# Some useful commands
+## Some useful commands
 
 Note that the following commands have to be executed in the repository folder (in US_Board folder for instance)
 To add all the files to the repository
