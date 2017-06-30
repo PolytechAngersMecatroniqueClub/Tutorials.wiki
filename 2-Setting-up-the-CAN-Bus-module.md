@@ -9,7 +9,7 @@ First you need to configure the interfaces file. To do that, we will use the nan
 $ sudo nano /etc/network/interfaces
 ```
 the password is “tobi”, and you should have this screen:
-```
+```makefile
 # interfaces(5) file used by ifup(8) and ifdown(8)
 # Include files from /etc/network/interfaces.d:
 source-directory /etc/network/interfaces.d
@@ -19,7 +19,7 @@ auto lo
 iface lo inet loopback
 ```
 modify this file to have
-```
+```makefile
 # interfaces(5) file used by ifup(8) and ifdown(8)
 # Include files from /etc/network/interfaces.d:
 source-directory /etc/network/interfaces.d
@@ -51,7 +51,7 @@ To edit the config.txt file, use the command:
 $ sudo nano /boot/config.txt
 ```
 I should display a “big” file containing the settings of your raspberry. Go to the end of the file and add:
-```
+```makefile
 # Additional overlays and parameters are documented /boot/overlays/README
 
 dtparam=spi=on

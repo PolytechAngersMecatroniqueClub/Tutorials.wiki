@@ -12,11 +12,11 @@ After downloading the image file, install it on a SD card using the technics of 
 When running the OS for the first time, a system configuration wizard will show up. Here are the parameters chosen:
 ```
 Welcome > English
-Wireless > I don’t want to connect to a wi-fi network right now
+Wireless > I do not want to connect to a wi-fi network right now
 Where are you? > Paris
 Keyboard layout > French > alternative
 Who are you? > name > IBOT
-    computer’s name > ibot-rasp
+    computer's name > ibot-rasp
     username > ibot
     password > tobi
     log in automatically
@@ -167,7 +167,7 @@ To highlight the current line (the line with the cursor), go to
 Edit > Preferences > Highlight current line
 ```
 
-#### Display white spaces
+#### Display white spacesheader-includes:
 
 When programming I also like to display the white spaces (see tabulations, spaces…). To do that with gedit, you need to install gedit plugins by doing
 ```cmd
@@ -205,7 +205,7 @@ Here are the contents of the configuration files you need to modify in order to 
 
 #### /etc/network/interfaces
 
-```
+```makefile
 # interfaces(5) file used by ifup(8) and ifdown(8)
 # Include files from /etc/network/interfaces.d:
 source-directory /etc/network/interfaces.d
@@ -233,7 +233,7 @@ iface wlan0 inet static
 #### /etc/hostapd/hostapd.conf
 
 Note that this file may not exist, you may need to create it.
-```
+```makefile
 # This is the name of the WiFi ibnterface to use
 interface=wlan0
 
@@ -249,23 +249,11 @@ hw_mode=g
 # Use channel 1
 channel=6
 
-# Enable 802.11n
-# ieee80211n=1
-
-# enable wmm
-# wmm_enabled=1
-
-# enable 40MHz channels with 20ns guard interval
-# ht_capab=[HT40][SHORT-GI-20][DSSS_CCK-40]
-
 # accept all MAC addresses
 macaddr_acl=0
 
 # Use wpa authentification
 auth_algs=1
-
-# require clients to know the network name FALSE
-# ignore_broadcast_ssid=0
 
 # use wpa2
 wpa=2
@@ -295,11 +283,11 @@ DAEMON_CONF=/etc/hostapd/hostapd.conf
 #### /etc/default/hostapd
 
 change the line
-```
+```makefile
 #DAEMON_CONF=""
 ```
 to 
-```
+```makefile
 DAEMON_CONF="/etc/hostapd/hostapd.conf"
 ```
 
