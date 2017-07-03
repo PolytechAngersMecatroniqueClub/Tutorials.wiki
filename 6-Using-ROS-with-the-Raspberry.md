@@ -176,3 +176,29 @@ by adding the two exports at the end. For IBOT for instance:
 export ROS_MASTER_URI=http://192.168.0.1:11311
 export ROS_IP=192.168.0.2
 ```
+
+## Kinect1, Raspberry Pi and ROS
+
+### install freenect
+
+In order to install the kinect1 drivers, use the commands
+```cmd
+$ sudo apt-get update
+$ sudo apt-get install freenect
+```
+Then you can plug the kinect to the RPI, and test it with the command
+```cmd
+$ freenect-glview
+```
+This should display the color and depth images on the screen.
+
+### install ros-freenect
+
+To interface the kinect with ROS, you can install a freenect node by doing
+```cmd
+$ sudo apt-get install ros-kinetic-freenect-pack
+```
+To launch the ROS node
+```cmd
+$ roslaunch freenect_launch freenect.launch
+```
