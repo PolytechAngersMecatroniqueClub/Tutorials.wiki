@@ -307,3 +307,16 @@ Then reboot the pi by doing
 ```cmd
 $ sudo reboot
 ```
+
+## Some usefull tools
+
+### To control the raspberry memory and computing health
+
+You can install htop, wich is a programm that display the used RAM memory, processors and list the running processus:
+```cmd
+$ sudo apt-get install htop
+```
+To use htop just do
+```cmd
+$ htop
+```
