@@ -210,7 +210,7 @@ This should display the color and depth images on the screen.
 
 To interface the kinect with ROS, you can install a freenect node by doing
 ```cmd
-$ sudo apt-get install ros-kinetic-freenect-pack
+$ sudo apt-get install ros-kinetic-freenect-stack
 ```
 To launch the ROS node
 ```cmd
