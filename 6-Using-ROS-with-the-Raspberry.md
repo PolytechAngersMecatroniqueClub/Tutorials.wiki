@@ -62,13 +62,27 @@ $ source /opt/ros/kinetic/setup.bash
 ```
 This should do nothing (on the terminal I mean), but now you can do the following
 ```cmd
-$ catkin_make
+$ catkin_make -j2
 ```
 This command will create files and folders. Now you should have a “build” and a “devel” folders next to your “src”. Note that the source command should be done every time you open a new terminal. Note that to use the programs of your catkin workspace you should source your workspace and not the general ROS setup, by doing 
 ```cmd
 $ cd ~/catkin_ws
 $ source devel/setup.bash
 ```
+
+### Avoid the source command each time
+
+The source command to add setup.bash needs to be done each time you open a new terminal... In order to automate this source command, you can edit the .bashrc file:
+```cmd
+$ nano ~/.bashrc
+```
+by adding at the end the folowing lines:
+```bash
+# source for ROS
+source /opt/ros/kinetic/setup.bash
+source ~/catkin_ws/devel/setup.bash
+```
+Once this is done, you will not have to do the source command ever again.
 
 ## RPLiDAR in ROS
 
