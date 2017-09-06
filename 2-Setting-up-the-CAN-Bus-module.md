@@ -57,8 +57,8 @@ I should display a “big” file containing the settings of your raspberry. Go 
 dtparam=spi=on
 dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=25
 dtoverlay=spi1-1cs
-Ctrl+X > Y > Enter, to exit and save the modification.
 ```
+Ctrl+X > Y > Enter, to exit and save the modification.
 
 ## Check the CAN interface
 
