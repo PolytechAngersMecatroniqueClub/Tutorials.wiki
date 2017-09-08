@@ -149,14 +149,14 @@ It can be useful to run rviz in a remote computer in order to have a visual repr
 
 To do so, you first need to have ROS installed on both systems. Lets name them IBOT for the robot and UI for the remote computer that will only use rviz. 
 
-Assuming that IBOT has 192.168.0.1 as its IP address, and UI has 192.168.0.2. 
+Assuming that IBOT has 192.168.49.1 as its IP address, and UI has 192.168.0.2. 
 
 The idea is to run roscore only on IBOT and specify to UI the IP of the running roscore.
 
 To do that, on IBOT use the commands
 ```cmd
-IBOT$ export ROS_MASTER_URI=http://192.168.0.1:11311
-IBOT$ export ROS_IP=192.168.0.1
+IBOT$ export ROS_MASTER_URI=http://192.168.49.1:11311
+IBOT$ export ROS_IP=192.168.49.1
 ```
 then run roscode
 ```cmd
@@ -164,7 +164,7 @@ IBOT$ roscore
 ```
 On UI, use the commands
 ```cmd
-UI$ export ROS_MASTER_URI=http://192.168.0.1:11311
+UI$ export ROS_MASTER_URI=http://192.168.49.1:11311
 UI$ export ROS_IP=192.168.0.2
 ```
 and run rviz
