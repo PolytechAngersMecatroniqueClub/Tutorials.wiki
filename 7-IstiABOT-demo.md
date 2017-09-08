@@ -75,3 +75,9 @@ You should have a web page with the name of the robot, and a message saying that
 
 If you are connected, you should be able to move the robot using the keyboard arrows or the letters 'Z','S','Q','D'.
 
+### Visualizing the map
+
+To visualize the map, you can use a webbrowser and go to the url : http://192.168.49.1/map.html
+
+You can also use rviz remotly (previously explained in this tutorial).
+
