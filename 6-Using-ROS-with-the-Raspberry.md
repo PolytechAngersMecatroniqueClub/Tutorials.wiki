@@ -185,10 +185,10 @@ If you want the export to be permanent, you can edit the bashrc file that initia
 ```cmd
 $ sudo gedit ~/.bashrc
 ```
-by adding the two exports at the end. For IBOT for instance:
+by adding the two exports at the end. For the IBOT robot for instance:
 ```
-export ROS_MASTER_URI=http://192.168.0.1:11311
-export ROS_IP=192.168.0.2
+export ROS_MASTER_URI=http://192.168.49.1:11311
+export ROS_IP=192.168.49.1
 ```
 
 ## Kinect1, Raspberry Pi and ROS
