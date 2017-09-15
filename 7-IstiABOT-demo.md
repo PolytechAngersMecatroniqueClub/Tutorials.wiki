@@ -47,6 +47,7 @@ and add the following content :
 ```bash
 #!/bin/bash
 
+rosclean purge -y
 roslaunch ibot_launch IstiABot_demo.launch
 ```
 
