@@ -98,7 +98,7 @@ $ sudo nano /etc/udev/rules.d/49-rplidar.rules
 ```
 In this file write the line
 ```
-KERNEL==”ttyUSB*”, MODE==”0666”
+KERNEL=="ttyUSB*", MODE=="0666"
 ```
 And save and close the file with Ctrl+X  -   Y   -    Enter. Then reboot the raspberry
 ```cmd
