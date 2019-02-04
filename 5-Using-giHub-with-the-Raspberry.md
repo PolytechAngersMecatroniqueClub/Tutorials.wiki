@@ -29,7 +29,7 @@ $ cd ~/myGitHub
 ```
 and close the gitHub repository by doing
 ```cmd
-$ git clone https://github.com/IstiaMecatroniqueClub/US_Board.git
+$ git clone https://github.com/PolytechAngersMecatroniqueClub/US_Board.git
 ```
 Note that this is to clone the US_Board repository, change the url with the repository you want!
 
