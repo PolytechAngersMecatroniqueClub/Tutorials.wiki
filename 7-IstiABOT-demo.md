@@ -17,9 +17,9 @@ $ sudo apt-get install ros-kinetic-rosbridge-server
 
 In the catkin_ws folder (ROS installation), you need to clone the following repositories from github:
 - robotpeak/rplidar_ros
-- IstiaMecatroniqueClub/ibot_can_interface
-- IstiaMecatroniqueClub/IbotSlam
-- IstiaMecatroniqueClub/ibot_launch
+- PolytechAngersMecatroniqueClub/ibot_can_interface
+- PolytechAngersMecatroniqueClub/IbotSlam
+- PolytechAngersMecatroniqueClub/ibot_launch
 
 Then do not forget to compile and install the nodes:
 ```cmd
@@ -34,7 +34,7 @@ You need to install apache2 for the distance control and visualization over a we
 $ sudo apt-get install apache2
 ```
 
-Then clone the repository IstiaMecatroniqueClub/ibot_html, and replace the /vat/www/html folder of the rapsberry by the one in the repository. Note that you can change the name of the robot in the index.hml file.
+Then clone the repository PolytechAngersMecatroniqueClub/ibot_html, and replace the /vat/www/html folder of the rapsberry by the one in the repository. Note that you can change the name of the robot in the index.hml file.
 
 ### ease the demo start with an executable file
 
