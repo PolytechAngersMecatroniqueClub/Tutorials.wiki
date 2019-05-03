@@ -53,5 +53,5 @@ sudo ./pishrink.sh /your/path/to/clone.img /your/path/to/clone-shrink.img
 ```
 You should have an output saying how _shrinked_ the image was. For instance I had a 32Go SD card with xubuntu and ROS installed, that has been shrinked to a 5Go image.
 
-# installed the image on a new SD card
+# Install the image on a new SD card
 You can use the startup disk creator tool of ubuntu to copy your .img file on the SD card. Then you will have to use gparted to resize the "ubuntu-rootfs" partition in order to occupy all the available memory on you SD card.
